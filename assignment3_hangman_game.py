@@ -1,3 +1,7 @@
+# Assignment 3: Hangman game with optional word-matching hints.
+# The player guesses a randomly selected word while managing guesses
+# and warnings; a '*' guess can display possible matching words.
+#
 # Problem Set 2, hangman.py
 # Name: 
 # Collaborators:
@@ -15,6 +19,7 @@ import string
 WORDLIST_FILENAME = "words.txt"
 
 
+# Read the dictionary used to select secret words and provide hints.
 def load_words():
     """
     Returns a list of valid words. Words are strings of lowercase letters.
@@ -46,10 +51,11 @@ def choose_word(wordlist):
 
 # -----------------------------------
 
-# Load the list of words into the variable wordlist
+# Load the list of words into the variable wordlist.
 # so that it can be accessed from anywhere in the program
 wordlist = load_words()
 
+# These values track the word and guesses for the basic game helpers.
 secret_word=""
 secret_word=choose_word(wordlist)
 letters_guessed=""
@@ -235,6 +241,7 @@ def match_with_gaps(my_word, other_word):
         _ , and my_word and other_word are of the same length;
         False otherwise: 
     '''
+    # A gap matches any unrevealed letter in the candidate word.
     b=0
     if len(my_word)==len(other_word):
         for i in range(len(my_word)):
@@ -382,5 +389,6 @@ if __name__ == "__main__":
     # To test part 3 re-comment out the above lines and 
     # uncomment the following two lines. 
     
+    # Start the hint-enabled version when the file is run directly.
     secret_word = choose_word(wordlist)
     hangman_with_hints(secret_word)
