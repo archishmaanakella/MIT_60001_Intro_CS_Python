@@ -3,8 +3,8 @@
 # and warnings; a '*' guess can display possible matching words.
 #
 # Problem Set 2, hangman.py
-# Name: 
-# Collaborators:
+# Name: Archishmaan Akella
+# Collaborators:None
 # Time spent:
 
 # Hangman Game
